@@ -1,25 +1,104 @@
-This project is an implementation of a rule-based system in Java, based on the framework
-described in Artificial Intelligence for Games, 2nd Edition by Ian Millington and John Funge.
-Rule-based systems represent knowledge as a set of IF-THEN rules that operate on facts
-stored in databases. The system matches rules to facts and triggers actions when
-conditions are satisfied. My implementation demonstrates rule-based reasoning applied to
-a computer-controlled player, showing both the benefits and limitations of this approach.
-The core design centers on the Database and it’s supporting classes (DataNode,
-DataGroup, Datum) which manage facts and organize them into a structured knowledge
-base. Matches are structured similarly to the data in the database, with identifiers allowing
-the rule based iteration to find appropriate groups and evaluate conditions. This system
-drives the reasoning process by checking conditions, applying matching rules, and
-updating the database accordingly. This design allows logic such as: If the enemy has been
-located and my previous move has finished then move to the next location away from the
-enemy. The result is a working demonstration of rule based decision making applied to a
-computer controlled player.
-In practice, the system provided several advantages: cleaner and more modular code,
-sensible logic, and tight control over AI behavior. Separating matching patterns into their
-own class and using helper functions to create the rules kept the implementation readable
-and maintainable. However, I also encountered limitations such as single-action
-execution, equal-priority decision making, and lack of parallel sequencing. To address this,
-I introduced a priority level to rules, (executing the highest-priority action among matching
-rules) and categorizing rules into movement and combat, which allowed both types of
-behavior to run in parallel. While this increased processing time (minimal given the scope
-of my AI program), it resulted in more realistic AI behavior and demonstrated how rule-
-based systems can be refined for game applications.
+# Rule-Based AI Decision System (Java)
+
+This project implements a **rule-based reasoning system for game AI**, allowing a computer-controlled player to make decisions based on structured facts and IF–THEN rules rather than hardcoded logic. The system demonstrates how data-driven reasoning can be applied to gameplay scenarios while remaining modular, extensible, and easy to reason about.
+
+The implementation is inspired by the framework described in *Artificial Intelligence for Games, 2nd Edition* by Ian Millington and John Funge.
+
+---
+
+## Overview
+
+Traditional AI behavior is often tightly coupled to code logic, making it difficult to extend or reason about complex decision-making. This project addresses that problem by separating **knowledge representation**, **rule evaluation**, and **action execution** into distinct systems.
+
+A centralized knowledge base stores facts about the game world, while a rule engine evaluates those facts each update cycle to determine appropriate actions for a computer-controlled player.
+
+---
+
+## System Architecture
+
+The system is composed of three major parts: a fact database, a rule and matching system, and a reasoning loop that ties them together.
+
+### Fact Database
+
+The AI’s understanding of the game world is represented as a structured fact database.
+
+- Centralized knowledge store that represents current game state
+- Facts are organized hierarchically to support efficient lookup and matching
+- Data-driven design allows AI behavior to change without modifying core logic
+
+This structure enables expressive queries such as determining enemy visibility, movement state, or positional relationships.
+
+---
+
+### Rules and Matching
+
+AI behavior is defined using rules that operate on the fact database.
+
+- Rules consist of conditions and actions expressed through matching patterns
+- Matching logic evaluates the current database state to determine valid rules
+- Rules are decoupled from raw data representation, improving maintainability
+
+By separating rule definition from data storage, the system supports cleaner logic and easier extension.
+
+---
+
+### Reasoning Loop
+
+Each update cycle follows a consistent reasoning process:
+
+1. Evaluate the current set of facts in the database  
+2. Match all applicable rules  
+3. Resolve conflicts using rule priorities  
+4. Execute selected actions  
+5. Update the database with new or modified facts  
+
+This loop allows the AI to react dynamically to changes in game state.
+
+---
+
+## Design Decisions
+
+Several key design decisions were made to improve clarity, extensibility, and control:
+
+- **Separation of concerns** between data storage, rule evaluation, and execution  
+- **Matching patterns as first-class abstractions** to keep rule logic readable  
+- **Rule priorities** introduced to resolve conflicts when multiple rules match  
+- **Behavior categorization** (e.g., movement vs combat) to allow parallel decision-making  
+
+These choices emphasize long-term maintainability over ad-hoc behavior scripting.
+
+---
+
+## Limitations and Improvements
+
+Initial versions of the system exposed several limitations common to basic rule-based AI:
+
+- Only one action could execute per update
+- All rules had equal priority
+- No support for parallel behaviors
+
+To address these issues, the system was extended with:
+
+- **Priority-based rule resolution**, executing the highest-priority valid rule
+- **Rule categorization**, allowing movement and combat behaviors to execute in parallel
+
+While these changes slightly increased processing cost, the impact was minimal and resulted in more believable and flexible AI behavior.
+
+---
+
+## What This Demonstrates
+
+- AI system architecture and design
+- Data-driven gameplay logic
+- Rule-based decision making
+- Extensible and maintainable AI frameworks
+- Practical tradeoffs in gameplay AI development
+
+---
+
+## Technologies
+
+- Java
+- Rule-based AI architecture
+- Data-driven decision making
+
